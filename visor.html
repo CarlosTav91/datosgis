@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Visor de datos espaciales</title>
+<meta name="description" content="Visor web de datos espaciales con Leaflet: bases cartográficas, búsqueda, consulta por radio y exportación.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/visor.css">
+</head>
+<body>
+<aside id="panel" aria-label="Panel del visor">
+  <header>
+    <a href="index.html">Volver a tipos de datos</a>
+    <h1>Visor de datos espaciales</h1>
+  </header>
+  <div class="tabs" role="group" aria-label="Secciones del panel">
+    <button data-tab="consulta" aria-pressed="true">Consultar</button>
+    <button data-tab="capas" aria-pressed="false">Mapas y capas</button>
+  </div>
+
+  <section id="tab-consulta">
+    <label for="buscar">Buscar por número o atributo</label>
+    <input type="search" id="buscar" placeholder="Ej.: 7 o Id" autocomplete="off">
+    <div class="radio">
+      <button id="btn-radio" aria-pressed="false">Consultar por radio</button>
+      <button id="btn-limpiar" hidden>Quitar filtros</button>
+      <div id="caja-radio" hidden>
+        <label for="km">Radio: <output id="km-txt"></output></label>
+        <input type="range" id="km" min="0.5" max="20" step="0.5" value="5">
+        <p id="ayuda-radio"></p>
+      </div>
+    </div>
+    <div class="cuenta" aria-live="polite"><strong id="n"></strong><span id="de"></span></div>
+    <ol id="lista"></ol>
+    <div class="fila"><button id="exp-geojson">Descargar GeoJSON</button><button id="exp-csv">Descargar CSV</button></div>
+  </section>
+
+  <section id="tab-capas" hidden>
+    <h2>Base cartográfica</h2>
+    <div id="bases" role="group" aria-label="Base cartográfica"></div>
+    <h2>Capas</h2>
+    <div id="capas"></div>
+    <h2>Agregar un GeoJSON</h2>
+    <p>Arrástralo al mapa o elígelo aquí. Se abre solo en tu navegador, no se sube a ningún servidor.</p>
+    <input type="file" id="archivo" accept=".geojson,.json" aria-label="Elegir archivo GeoJSON">
+  </section>
+</aside>
+
+<main>
+  <div id="mapa"></div>
+  <div id="herr" role="group" aria-label="Herramientas del mapa">
+    <button id="btn-todo">Ver todo</button>
+    <button id="btn-medir" aria-pressed="false">Medir</button>
+  </div>
+  <article id="ficha" hidden aria-live="polite"></article>
+  <p id="aviso" role="status" hidden></p>
+  <div id="cursor" aria-hidden="true"></div>
+</main>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="js/bases.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/visor.js"></script>
+</body>
+</html>

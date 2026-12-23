@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Tipos de datos geográficos</title>
+<meta name="description" content="Tipos de datos geográficos usados en SIG: vectorial, ráster, TIN, nube de puntos, atributos, servicios y formatos, con mapa interactivo y visor.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/inicio.css">
+</head><body>
+
+<header id="inicio">
+<nav class="scroll" aria-label="Secciones"><a href="#vectorial">Vectorial</a><a href="#raster">Ráster</a><a href="#superficies">Superficies y 3D</a><a href="#atributos">Atributos</a><a href="#servicios">Servicios</a><a href="#formatos">Formatos</a><a href="#practica">Práctica</a><a href="#visor">Visor</a></nav>
+<div class="band" style="padding-top:0"><div class="in hero">
+<div class="t"><h1>Un mismo valle, seis tipos de datos geográficos</h1><p class="lead">Un SIG no guarda el territorio: guarda un modelo de él. Elige uno y toca el mapa para consultar qué registra en ese lugar.</p></div>
+<div class="t chips" id="modes" role="group" aria-label="Tipo de dato"></div>
+<div class="m"><canvas id="map" role="img" aria-label="Valle ficticio con dos cerros, un río y una laguna, dibujado con el tipo de dato elegido"></canvas>
+<div class="ctl"><div><label for="det" id="detl">Detalle</label><input type="range" id="det" min="0" max="100" value="55"></div><div><label for="tilt">Inclinación: de planta a relieve</label><input type="range" id="tilt" min="0" max="100" value="85"></div></div>
+<small class="mut">Valle ficticio de 10 × 8 km, generado para esta página.</small></div>
+<div class="r" aria-live="polite"><h3 id="mt"></h3><p id="md"></p><dl id="id"></dl></div>
+</div></div></header>
+
+<section class="band" id="visor"><div class="in vis"><div><h2>Visor de datos espaciales</h2><p class="lead">Explora capas GeoJSON sobre seis bases cartográficas. Busca por atributo, consulta por radio, mide distancias y descarga el resultado.</p><a class="ir" href="visor.html">Abrir el visor</a></div><div id="mini" aria-hidden="true"></div></div></section>
+<section class="band" id="vectorial"><div class="in">
+<h2>Vectorial: objetos con límites definidos</h2><p class="lead">Cada entidad se guarda como una lista de coordenadas y se enlaza con una fila de atributos. Sirve para lo que se puede señalar y contar.</p>
+<div class="three">
+<div><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="var(--map)"/><g fill="var(--red)"><circle cx="70" cy="60" r="9"/><circle cx="152" cy="112" r="9"/><circle cx="232" cy="48" r="9"/><circle cx="222" cy="142" r="9"/></g><g fill="var(--ink)" font-size="15" font-weight="600"><text x="84" y="65">P-01</text><text x="166" y="117">P-02</text><text x="246" y="53">P-03</text><text x="236" y="147">P-04</text></g></svg><h3>Punto</h3><p>Un par de coordenadas, sin longitud ni área. Pozos, epicentros, estaciones, muestras de roca.</p><code>POINT (-73.12 7.12)</code></div>
+<div><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="var(--map)"/><polyline points="20,140 80,90 130,112 190,50 280,34" fill="none" stroke="var(--sky)" stroke-width="7" stroke-linejoin="round"/><g fill="var(--bg)" stroke="var(--ink)" stroke-width="2"><circle cx="20" cy="140" r="5"/><circle cx="80" cy="90" r="5"/><circle cx="130" cy="112" r="5"/><circle cx="190" cy="50" r="5"/><circle cx="280" cy="34" r="5"/></g><text x="146" y="140" font-size="15" font-weight="600" fill="var(--ink)">5 vértices, 4 tramos</text></svg><h3>Línea</h3><p>Vértices en orden. Tiene longitud y dirección. Drenajes, vías, fallas, curvas de nivel.</p><code>LINESTRING (-73.12 7.12, -73.10 7.14, -73.07 7.15)</code></div>
+<div><svg viewBox="0 0 300 180" aria-hidden="true"><rect width="300" height="180" fill="var(--map)"/><path d="M50 130 90 30 210 24 262 96 180 158Z M118 66 190 62 196 106 126 114Z" fill="var(--red)" fill-opacity=".35" fill-rule="evenodd" stroke="var(--red)" stroke-width="4" stroke-linejoin="round"/><text x="136" y="94" font-size="14" font-weight="600" fill="var(--ink)">hueco</text></svg><h3>Polígono</h3><p>Un anillo que cierra donde empezó. Tiene área y perímetro y admite huecos. Predios, municipios, unidades geológicas.</p><code>POLYGON ((-73.1 7.1, -73.0 7.1, -73.0 7.2, -73.1 7.1))</code></div>
+</div>
+<div class="notes"><div><h3>Multiparte</h3><p>Varias geometrías comparten un solo registro: un archipiélago es un MultiPolygon con una fila en la tabla.</p></div><div><h3>Topología</h3><p>Reglas entre vecinos: sin huecos ni superposiciones entre polígonos, y líneas de red conectadas en sus nodos.</p></div><div><h3>Escala</h3><p>El mismo objeto cambia de geometría: una ciudad es un polígono a 1:25.000 y un punto a 1:1.000.000.</p></div></div>
+</div></section>
+
+<section class="band" id="raster"><div class="in">
+<h2>Ráster: una malla de celdas con valores</h2><p class="lead">El espacio se divide en celdas iguales y cada una guarda un número por banda. Sirve para lo que cambia de forma continua y para las imágenes.</p>
+<div class="four">
+<div><canvas data-k="elev" width="50" height="40"></canvas><h3>Continuo</h3><p>Valores decimales medidos o interpolados: elevación, temperatura, precipitación.</p></div>
+<div><canvas data-k="slope" width="50" height="40"></canvas><h3>Derivado</h3><p>Calculado a partir de otro ráster. Aquí, la pendiente del mismo modelo de elevación.</p></div>
+<div><canvas data-k="cls" width="50" height="40"></canvas><h3>Temático</h3><p>Códigos enteros que nombran clases: 1 agua, 2 urbano, 3 cultivo. Promediarlos no tiene sentido.</p></div>
+<div><canvas data-k="img" width="50" height="40"></canvas><h3>Multibanda</h3><p>Varias mallas alineadas. En falso color, el infrarrojo se ve rojo y resalta la vegetación.</p></div>
+</div>
+<div class="res"><div><h3>Tamaño de celda de sensores comunes</h3><div id="bars"></div><p class="mut" style="margin-top:12px;font-size:15px">Resolución nominal de las bandas más detalladas del visible e infrarrojo cercano, sin la banda pancromática de Landsat.</p></div>
+<div><h3>Cuatro resoluciones</h3><ul><li><b>Espacial:</b> lado de la celda en el terreno.</li><li><b>Espectral:</b> número y ancho de las bandas.</li><li><b>Radiométrica:</b> niveles por celda; 8 bits son 256 y 12 bits son 4.096.</li><li><b>Temporal:</b> cada cuánto se repite la toma.</li></ul></div></div>
+</div></section>
+
+<section class="band" id="superficies"><div class="in">
+<h2>Superficies y 3D: cuando la altura es el dato</h2>
+<div class="three"><div><h3>TIN</h3><p>Red de triángulos irregulares que une puntos con cota. Concentra vértices donde el relieve cambia y ahorra donde es plano. Se usa en diseño vial, volúmenes y minería.</p></div><div><h3>Nube de puntos</h3><p>Millones de puntos XYZ de LiDAR o fotogrametría, con intensidad, color, número de retorno y clase. En la clasificación ASPRS, 2 es suelo y 6 es edificación.</p></div><div><h3>Modelos 3D</h3><p>Mallas con textura, edificios CityGML y modelos BIM. Los vóxeles llevan la idea del ráster al volumen, por ejemplo en modelos del subsuelo.</p></div></div>
+<div class="notes"><div><h3>MDT</h3><p>Modelo digital del terreno: solo el suelo, sin árboles ni construcciones.</p></div><div><h3>MDS</h3><p>Modelo digital de superficie: lo primero que toca el sensor, con copas y techos.</p></div><div><h3>MDS − MDT</h3><p>La resta da la altura de los objetos: dosel del bosque o edificios.</p></div></div>
+</div></section>
+
+<section class="band" id="atributos"><div class="in">
+<h2>Atributos: lo que se sabe de cada lugar</h2><p class="lead">La escala de medida decide qué operaciones y qué simbología son válidas. Cada peldaño permite todo lo del anterior y algo más.</p>
+<div class="lev"><div><h3>Nominal</h3><p>Nombres sin orden: litología, uso del suelo. Se cuenta y se compara si es igual.</p></div><div><h3>Ordinal</h3><p>Hay orden, no distancia: amenaza baja, media, alta. Admite mediana.</p></div><div><h3>Intervalo</h3><p>Diferencias reales, cero arbitrario: temperatura en °C. Admite media.</p></div><div><h3>Razón</h3><p>El cero es ausencia: lluvia en mm, área, espesor. Admite cocientes: el doble es el doble.</p></div></div>
+<div class="join"><div><h3>Unión por código</h3><p style="margin:6px 0 12px">Una tabla sin geometría entra al mapa si comparte una clave con la capa. En Colombia, los municipios usan el código DIVIPOLA. Guárdalo como texto para no perder ceros iniciales, como en 05001.</p></div>
+<table><thead><tr><th>Código</th><th>Municipio</th><th>Geometría</th></tr></thead><tbody><tr><td class="key">68001</td><td>Bucaramanga</td><td>Polígono</td></tr><tr><td class="key">68276</td><td>Floridablanca</td><td>Polígono</td></tr><tr><td class="key">68307</td><td>Girón</td><td>Polígono</td></tr><tr><td class="key">68547</td><td>Piedecuesta</td><td>Polígono</td></tr></tbody></table></div>
+</div></section>
+
+<section class="band" id="servicios"><div class="in">
+<h2>Servicios: datos que se consultan sin descargar</h2><p class="lead">El SIG pide al servidor solo la zona visible. Lo importante es saber qué devuelve cada uno.</p>
+<div class="three"><div><h3>Una imagen del mapa</h3><p><b>WMS</b> la dibuja a pedido. <b>WMTS</b> y <b>XYZ</b> entregan teselas ya preparadas, más rápidas. Se ven, pero no traen las geometrías.</p></div><div><h3>Las entidades</h3><p><b>WFS</b> y <b>OGC API – Features</b> entregan geometría y atributos para filtrar y analizar. Las <b>teselas vectoriales</b> los traen simplificados para dibujar.</p></div><div><h3>Los valores de las celdas</h3><p><b>WCS</b> entrega el ráster con sus datos originales. Un <b>COG</b> en la nube permite leer solo la parte necesaria del archivo.</p></div></div>
+<div class="notes"><div><h3>Tiempo y profundidad</h3><p>Los cubos NetCDF y Zarr suman dimensiones a la malla: temperatura del mar por fecha y profundidad.</p></div><div><h3>Sistema de referencia</h3><p>Sin él, una coordenada es solo un número. EPSG:4326 es WGS 84 en grados; EPSG:9377 es el Origen Nacional de Colombia, en metros.</p></div><div><h3>Metadatos</h3><p>Fecha, fuente, escala, exactitud y licencia. Dicen si el dato sirve para tu propósito. Norma de referencia: ISO 19115.</p></div></div>
+</div></section>
+
+<section class="band" id="formatos" style="background:var(--map)"><div class="in">
+<h2>Formatos: en qué archivo llega cada tipo</h2><div class="chips" id="ff" style="margin:24px 0" role="group" aria-label="Filtrar formatos"></div>
+<table class="stack"><thead><tr><th>Formato</th><th>Extensión</th><th>Guarda</th><th>Conviene saber</th></tr></thead><tbody id="ft"></tbody></table>
+</div></section>
+
+<section class="band" id="practica"><div class="in"><h2>¿Qué tipo de dato usarías?</h2>
+<div class="q"><div><p class="mut" id="qn"></p><p id="qt"></p></div><div><div class="chips" id="qo"></div><p id="qf" aria-live="polite"></p><button id="qx">Siguiente caso</button></div></div></div></section>
+<footer class="band" style="padding-block:36px"><div class="in"><p><b>Tipos de datos geográficos en SIG.</b> Material educativo de introducción.</p><a href="#inicio">Volver al mapa</a></div></footer>
+
+<script src="js/inicio.js"></script>
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="js/bases.js"></script>
+<script src="js/portada-visor.js"></script>
+</body></html>

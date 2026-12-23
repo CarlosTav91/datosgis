@@ -1,0 +1,18 @@
+{
+"type": "FeatureCollection",
+"name": "PRUEBA",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.184184095964653, 7.185467045712207, 0.0 ] } },
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.179981761127124, 7.243774439883182, 0.0 ] } },
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.150302772058438, 7.221712182330536, 0.0 ] } },
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.110643238425567, 7.234319186807936, 0.0 ] } },
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.079388374206829, 7.193871715321076, 0.0 ] } },
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.105915611737842, 7.171546812059049, 0.0 ] } },
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.080964249413981, 7.141867823188435, 0.0 ] } },
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.058901992745561, 7.144231636378667, 0.0 ] } },
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.02423273143161, 7.17417327106259, 0.0 ] } },
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.174728842409692, 7.139504010307141, 0.0 ] } },
+{ "type": "Feature", "properties": { "Id": 0 }, "geometry": { "type": "Point", "coordinates": [ -73.222793045773429, 7.139241364160167, 0.0 ] } }
+]
+}

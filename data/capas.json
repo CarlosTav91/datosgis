@@ -1,0 +1,10 @@
+[
+  {
+    "id": "prueba",
+    "nombre": "Puntos de prueba",
+    "archivo": "data/prueba.geojson",
+    "color": "#d4f25a",
+    "singular": "Punto",
+    "campoTitulo": null
+  }
+]
